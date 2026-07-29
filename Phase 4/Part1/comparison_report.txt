@@ -1,0 +1,62 @@
+==========================================================================================
+PHASE 4: GOSSIP PROTOCOL - PUSH vs HYBRID PUSH-PULL COMPARISON
+==========================================================================================
+
+EXECUTIVE SUMMARY
+------------------------------------------------------------------------------------------
+
+This report compares two message dissemination strategies:
+
+1. PUSH-ONLY: Standard gossip - each node forwards messages to fanout random peers.
+   - Pros: Fast convergence, simple implementation
+   - Cons: Message flooding, redundant transmissions
+
+2. HYBRID (Push+Pull): Adds lightweight IHAVE/IWANT control messages.
+   - Pros: Reduces redundant transmissions, efficient repairs
+   - Cons: Slightly higher latency, more complex logic
+
+Expected behavior:
+  • Overhead: Hybrid < Push (IHAVE/IWANT avoids redundant GOSSIP_FWD)
+  • Convergence: Hybrid >= Push (pull-based repair adds latency)
+  • At larger scales: benefit of Hybrid increases
+
+
+DETAILED METRICS BY NETWORK SIZE
+------------------------------------------------------------------------------------------
+
+ANALYSIS BY NETWORK SIZE
+------------------------------------------------------------------------------------------
+
+SCALABILITY ANALYSIS
+------------------------------------------------------------------------------------------
+
+
+RECOMMENDATIONS
+------------------------------------------------------------------------------------------
+
+When to use PUSH-ONLY:
+  • Small, dense networks (N < 20) where fanout covers most peers
+  • Latency-critical applications where convergence speed is paramount
+  • Simple implementations preferred over optimization
+
+When to use HYBRID (Push+Pull):
+  • Medium to large networks (N > 20) where probabilistic delivery is common
+  • Bandwidth-constrained networks where overhead matters
+  • Applications tolerating slightly higher latency for lower bandwidth
+  • Heterogeneous networks where some peers may miss gossips
+
+PARAMETER TUNING GUIDE
+------------------------------------------------------------------------------------------
+
+For HYBRID mode:
+  • pull_interval: Controls IHAVE announcement frequency
+    - Smaller values (1s): faster repairs, more control messages
+    - Larger values (4s): fewer messages, longer repair latency
+    - Current: 2s (balanced)
+
+  • ihave_max_ids: Limits IHAVE/IWANT payload size
+    - Smaller values (16): smaller packets, more IHAVE rounds needed
+    - Larger values (64): fewer rounds, bigger packets
+    - Current: 32 (reasonable for most networks)
+
+==========================================================================================

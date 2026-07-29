@@ -1,0 +1,426 @@
+{
+  "aggregated": {
+    "N=10 mode=hybrid": {
+      "convergence_ms": {
+        "mean": 654.2,
+        "std": 664.45
+      },
+      "overhead": {
+        "mean": 69,
+        "std": 29.92
+      }
+    },
+    "N=10 mode=push": {
+      "convergence_ms": {
+        "mean": 7.4,
+        "std": 3.65
+      },
+      "overhead": {
+        "mean": 37.4,
+        "std": 3.91
+      }
+    },
+    "N=20 mode=hybrid": {
+      "convergence_ms": {
+        "mean": 98,
+        "std": 203.51
+      },
+      "overhead": {
+        "mean": 69.2,
+        "std": 24.22
+      }
+    },
+    "N=20 mode=push": {
+      "convergence_ms": {
+        "mean": 12,
+        "std": 4.42
+      },
+      "overhead": {
+        "mean": 72.6,
+        "std": 6.07
+      }
+    },
+    "N=50 mode=hybrid": {
+      "convergence_ms": {
+        "mean": 1520.2,
+        "std": 789.01
+      },
+      "overhead": {
+        "mean": 516,
+        "std": 196.28
+      }
+    },
+    "N=50 mode=push": {
+      "convergence_ms": {
+        "mean": 17.4,
+        "std": 3.65
+      },
+      "overhead": {
+        "mean": 178.8,
+        "std": 11.03
+      }
+    }
+  },
+  "per_experiment": [
+    {
+      "N": 10,
+      "seed": 0,
+      "mode": "push",
+      "msg_id": "f2bb7a21-ef8f-41d5-a2e1-86f8969222ce",
+      "t0_ms": 1772119592133,
+      "convergence_ts_ms": 1772119592141,
+      "convergence_time_ms": 8,
+      "message_overhead": 40,
+      "nodes_received": 10,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 10,
+      "seed": 0,
+      "mode": "hybrid",
+      "msg_id": "b0fbd906-edcd-4f86-8e5e-7db1156c3aab",
+      "t0_ms": 1772119614431,
+      "convergence_ts_ms": 1772119614434,
+      "convergence_time_ms": 3,
+      "message_overhead": 37,
+      "nodes_received": 10,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 10,
+      "seed": 1,
+      "mode": "push",
+      "msg_id": "2375f65d-eff0-4632-af25-ea73559e14a8",
+      "t0_ms": 1772119636721,
+      "convergence_ts_ms": 1772119636724,
+      "convergence_time_ms": 3,
+      "message_overhead": 41,
+      "nodes_received": 10,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 10,
+      "seed": 1,
+      "mode": "hybrid",
+      "msg_id": "b6f91872-349d-4c0d-8f17-f88a11130614",
+      "t0_ms": 1772119659038,
+      "convergence_ts_ms": 1772119660771,
+      "convergence_time_ms": 1733,
+      "message_overhead": 118,
+      "nodes_received": 10,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 10,
+      "seed": 2,
+      "mode": "push",
+      "msg_id": "9a4bd023-fcdf-4a24-93f8-8d4e987ca784",
+      "t0_ms": 1772119681361,
+      "convergence_ts_ms": 1772119681374,
+      "convergence_time_ms": 13,
+      "message_overhead": 38,
+      "nodes_received": 10,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 10,
+      "seed": 2,
+      "mode": "hybrid",
+      "msg_id": "5a34f336-791e-4f31-a7b7-1c2e5c4dbd29",
+      "t0_ms": 1772119703679,
+      "convergence_ts_ms": 1772119704470,
+      "convergence_time_ms": 791,
+      "message_overhead": 69,
+      "nodes_received": 10,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 10,
+      "seed": 3,
+      "mode": "push",
+      "msg_id": "fb78d107-22a1-4d9d-b206-c4e5c5c78aa1",
+      "t0_ms": 1772119725979,
+      "convergence_ts_ms": 1772119725986,
+      "convergence_time_ms": 7,
+      "message_overhead": 31,
+      "nodes_received": 10,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 10,
+      "seed": 3,
+      "mode": "hybrid",
+      "msg_id": "7a5c6d28-73b7-43fc-ba81-1210f4d7b085",
+      "t0_ms": 1772119748298,
+      "convergence_ts_ms": 1772119748662,
+      "convergence_time_ms": 364,
+      "message_overhead": 58,
+      "nodes_received": 10,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 10,
+      "seed": 4,
+      "mode": "push",
+      "msg_id": "ba432c02-b440-4dbb-9118-d3d315d22b91",
+      "t0_ms": 1772119770611,
+      "convergence_ts_ms": 1772119770617,
+      "convergence_time_ms": 6,
+      "message_overhead": 37,
+      "nodes_received": 10,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 10,
+      "seed": 4,
+      "mode": "hybrid",
+      "msg_id": "0b397f49-1dd4-4631-94eb-a82e2c19d1f3",
+      "t0_ms": 1772119792921,
+      "convergence_ts_ms": 1772119793301,
+      "convergence_time_ms": 380,
+      "message_overhead": 63,
+      "nodes_received": 10,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 20,
+      "seed": 0,
+      "mode": "push",
+      "msg_id": "57768252-684e-4f89-b582-52f7d421c79e",
+      "t0_ms": 1772119817762,
+      "convergence_ts_ms": 1772119817769,
+      "convergence_time_ms": 7,
+      "message_overhead": 78,
+      "nodes_received": 20,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 20,
+      "seed": 0,
+      "mode": "hybrid",
+      "msg_id": "73b2c70e-a575-4cee-aef9-dbae9995761c",
+      "t0_ms": 1772119842626,
+      "convergence_ts_ms": 1772119842637,
+      "convergence_time_ms": 11,
+      "message_overhead": 54,
+      "nodes_received": 20,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 20,
+      "seed": 1,
+      "mode": "push",
+      "msg_id": "eb3e1e3a-0ec2-4f6f-ab58-baed263130ec",
+      "t0_ms": 1772119867506,
+      "convergence_ts_ms": 1772119867518,
+      "convergence_time_ms": 12,
+      "message_overhead": 80,
+      "nodes_received": 20,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 20,
+      "seed": 1,
+      "mode": "hybrid",
+      "msg_id": "f1c7dcd7-fd84-4667-9588-af4e8ca8677e",
+      "t0_ms": 1772119892386,
+      "convergence_ts_ms": 1772119892395,
+      "convergence_time_ms": 9,
+      "message_overhead": 51,
+      "nodes_received": 20,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 20,
+      "seed": 2,
+      "mode": "push",
+      "msg_id": "f98b15f1-84b7-439d-88f2-67e0e9a588ba",
+      "t0_ms": 1772119917317,
+      "convergence_ts_ms": 1772119917327,
+      "convergence_time_ms": 10,
+      "message_overhead": 66,
+      "nodes_received": 20,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 20,
+      "seed": 2,
+      "mode": "hybrid",
+      "msg_id": "b322fc66-43f8-492c-a138-b7c0bf0245a1",
+      "t0_ms": 1772119942128,
+      "convergence_ts_ms": 1772119942133,
+      "convergence_time_ms": 5,
+      "message_overhead": 66,
+      "nodes_received": 20,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 20,
+      "seed": 3,
+      "mode": "push",
+      "msg_id": "3259155e-462b-4779-a42b-b7cde7e85673",
+      "t0_ms": 1772119967006,
+      "convergence_ts_ms": 1772119967025,
+      "convergence_time_ms": 19,
+      "message_overhead": 69,
+      "nodes_received": 19,
+      "coverage_pct": 95.0
+    },
+    {
+      "N": 20,
+      "seed": 3,
+      "mode": "hybrid",
+      "msg_id": "80662614-87ca-4aa2-8870-306d274ea5ac",
+      "t0_ms": 1772119991973,
+      "convergence_ts_ms": 1772119992435,
+      "convergence_time_ms": 462,
+      "message_overhead": 111,
+      "nodes_received": 20,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 20,
+      "seed": 4,
+      "mode": "push",
+      "msg_id": "af6cff6b-0cc0-4e1b-a123-bc6f2029430d",
+      "t0_ms": 1772120016804,
+      "convergence_ts_ms": 1772120016816,
+      "convergence_time_ms": 12,
+      "message_overhead": 70,
+      "nodes_received": 19,
+      "coverage_pct": 95.0
+    },
+    {
+      "N": 20,
+      "seed": 4,
+      "mode": "hybrid",
+      "msg_id": "356baa8f-e7e7-4446-8d35-f602d9fc66b4",
+      "t0_ms": 1772120041639,
+      "convergence_ts_ms": 1772120041642,
+      "convergence_time_ms": 3,
+      "message_overhead": 64,
+      "nodes_received": 20,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 50,
+      "seed": 0,
+      "mode": "push",
+      "msg_id": "7a76c979-4c1d-4b54-a83b-c97abb80c8c2",
+      "t0_ms": 1772120079052,
+      "convergence_ts_ms": 1772120079071,
+      "convergence_time_ms": 19,
+      "message_overhead": 192,
+      "nodes_received": 47,
+      "coverage_pct": 94.0
+    },
+    {
+      "N": 50,
+      "seed": 0,
+      "mode": "hybrid",
+      "msg_id": "8f75bb8a-c5eb-4f1b-aa41-3f131899765b",
+      "t0_ms": 1772120116492,
+      "convergence_ts_ms": 1772120117666,
+      "convergence_time_ms": 1174,
+      "message_overhead": 403,
+      "nodes_received": 50,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 50,
+      "seed": 1,
+      "mode": "push",
+      "msg_id": "fc01179e-d1c1-47d7-9a59-f13e8223a88f",
+      "t0_ms": 1772120153911,
+      "convergence_ts_ms": 1772120153934,
+      "convergence_time_ms": 23,
+      "message_overhead": 174,
+      "nodes_received": 45,
+      "coverage_pct": 90.0
+    },
+    {
+      "N": 50,
+      "seed": 1,
+      "mode": "hybrid",
+      "msg_id": "141f6bbd-2ada-400d-b82f-5fc845e70cf8",
+      "t0_ms": 1772120191454,
+      "convergence_ts_ms": 1772120193906,
+      "convergence_time_ms": 2452,
+      "message_overhead": 743,
+      "nodes_received": 50,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 50,
+      "seed": 2,
+      "mode": "push",
+      "msg_id": "c3654438-a37a-4ae4-a6f3-6a4ee93b0f23",
+      "t0_ms": 1772120228995,
+      "convergence_ts_ms": 1772120229009,
+      "convergence_time_ms": 14,
+      "message_overhead": 189,
+      "nodes_received": 48,
+      "coverage_pct": 96.0
+    },
+    {
+      "N": 50,
+      "seed": 2,
+      "mode": "hybrid",
+      "msg_id": "755e185a-86ec-41f7-a70c-f2169fd343f5",
+      "t0_ms": 1772120266612,
+      "convergence_ts_ms": 1772120267542,
+      "convergence_time_ms": 930,
+      "message_overhead": 375,
+      "nodes_received": 50,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 50,
+      "seed": 3,
+      "mode": "push",
+      "msg_id": "763a3287-d0ce-4484-a373-6d4bf61a5c9a",
+      "t0_ms": 1772120304201,
+      "convergence_ts_ms": 1772120304217,
+      "convergence_time_ms": 16,
+      "message_overhead": 167,
+      "nodes_received": 45,
+      "coverage_pct": 90.0
+    },
+    {
+      "N": 50,
+      "seed": 3,
+      "mode": "hybrid",
+      "msg_id": "0e954ace-5177-4b36-af0d-c576e33041ee",
+      "t0_ms": 1772120341826,
+      "convergence_ts_ms": 1772120344108,
+      "convergence_time_ms": 2282,
+      "message_overhead": 716,
+      "nodes_received": 50,
+      "coverage_pct": 100.0
+    },
+    {
+      "N": 50,
+      "seed": 4,
+      "mode": "push",
+      "msg_id": "02debad3-5f7e-4a95-ac78-bbe9caeaf381",
+      "t0_ms": 1772120379329,
+      "convergence_ts_ms": 1772120379344,
+      "convergence_time_ms": 15,
+      "message_overhead": 172,
+      "nodes_received": 45,
+      "coverage_pct": 90.0
+    },
+    {
+      "N": 50,
+      "seed": 4,
+      "mode": "hybrid",
+      "msg_id": "1fbcbcbc-1931-4846-90f9-0047d8605046",
+      "t0_ms": 1772120416728,
+      "convergence_ts_ms": 1772120417491,
+      "convergence_time_ms": 763,
+      "message_overhead": 343,
+      "nodes_received": 50,
+      "coverage_pct": 100.0
+    }
+  ]
+}

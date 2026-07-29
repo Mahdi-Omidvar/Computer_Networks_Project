@@ -1,0 +1,351 @@
+Phase 4: Hybrid Push-Pull Gossip Protocol
+===========================================
+
+QUICK START
+-----------
+
+1. Verify Installation:
+   python3 test_phase4.py
+   
+   Expected: ✓ ALL TESTS PASSED (with PUSH and HYBRID both passing)
+
+2. Run Full Experiments:
+   python3 run_simulation.py      # ~5-10 minutes, tests N∈[10,20,50]
+   python3 analyze.py              # Analyzes results
+   python3 compare_modes.py        # Generates comparison report
+
+3. View Results:
+   cat comparison_report.txt       # Detailed Push vs Hybrid analysis
+
+
+MANUAL TESTING (Single Node Pair)
+---------------------------------
+
+Terminal 1 (Seed node - Push mode):
+    python3 node.py --port 9000 --fanout 3 --ttl 8 --peer-limit 20 \
+                    --ping-interval 2 --peer-timeout 6 --seed 42 \
+                    --mode push
+
+Terminal 2 (Client node - Push mode):
+    python3 node.py --port 9001 --bootstrap 127.0.0.1:9000 \
+                    --fanout 3 --ttl 8 --peer-limit 20 \
+                    --ping-interval 2 --peer-timeout 6 --seed 43 \
+                    --mode push
+
+Then in Terminal 2, type a message and press Enter:
+    hello from client
+
+You should see in Terminal 1:
+    [GOSSIP_RECV] msg_id=... from=127.0.0.1:9001 ...
+
+
+HYBRID MODE (Same setup but with IHAVE/IWANT)
+---------------------------------------------
+
+Just change --mode hybrid for both nodes:
+
+Terminal 1:
+    python3 node.py --port 9000 --mode hybrid --pull-interval 2 --ihave-max-ids 32 ...
+
+Terminal 2:
+    python3 node.py --port 9001 --bootstrap 127.0.0.1:9000 --mode hybrid ...
+
+In Hybrid mode, you'll see additional control messages:
+    [IHAVE_SENT] to=... ids=... ts=...
+    [IHAVE_RECV] from=... offered=... missing=... ts=...
+    [IWANT_SENT] to=... ids=... ts=...
+
+
+WHAT'S DIFFERENT IN PHASE 4
+---------------------------
+
+New Parameter: --mode (push|hybrid)
+  Default: push (standard gossip)
+  
+  Push mode:
+    • Each node forwards to fanout random peers
+    • Simple, fast convergence
+    • May cause message flooding
+  
+  Hybrid mode:
+    • Push: forward to (fanout-1) random peers (slightly reduced)
+    • Pull: periodically announce message IDs via IHAVE
+    • Nodes request missing messages via IWANT
+    • Reduces redundant transmissions
+    • Slightly higher latency (pull-based repair)
+
+New Parameters for Hybrid:
+  --pull-interval N    Time (seconds) between IHAVE announcements (default: 2)
+  --ihave-max-ids N    Max message IDs per IHAVE/IWANT (default: 32)
+
+
+NEW LOG MESSAGES (Hybrid Mode)
+------------------------------
+
+IHAVE_SENT
+  • Node announces message IDs to neighbors
+  • Payload: list of msg_ids (limited by ihave_max_ids)
+  • Helps peers know what messages this node has
+
+IHAVE_RECV
+  • Node receives message ID announcement
+  • Shows how many IDs were offered and how many are missing
+  • Triggers IWANT if there are missing IDs
+
+IWANT_SENT
+  • Node requests specific messages by ID
+  • Payload: list of missing msg_ids
+  • Sent in response to IHAVE
+
+IWANT_RECV
+  • Node receives request for specific messages
+  • Responds by sending full GOSSIP messages (GOSSIP_PULL_SEND)
+
+GOSSIP_PULL_SEND
+  • Direct transmission in response to IWANT
+  • Different from forwarded gossip (which are GOSSIP_FWD)
+  • Only sent when someone specifically requests via IWANT
+
+
+EXPECTED BEHAVIOR
+-----------------
+
+Network Size N=10 (Dense):
+  • Push:   Convergence ~1-3ms, Overhead ~30-40 messages
+  • Hybrid: Convergence ~1-3ms, Overhead ~25-35 messages
+  • Result: Minimal difference (network is dense enough that fanout covers everyone)
+
+Network Size N=20 (Medium):
+  • Push:   Convergence ~3-5ms, Overhead ~60-80 messages
+  • Hybrid: Convergence ~4-6ms, Overhead ~45-60 messages
+  • Result: Overhead reduction ~25%, slight latency increase
+
+Network Size N=50 (Large, sparse):
+  • Push:   Convergence ~10-15ms, Overhead ~100-150 messages
+  • Hybrid: Convergence ~12-18ms, Overhead ~70-100 messages
+  • Result: Overhead reduction ~30%, acceptable latency increase
+
+
+TROUBLESHOOTING
+---------------
+
+Q: High overhead even in hybrid mode?
+A: Check pull_interval is appropriate. If nodes rarely see IHAVE:
+   - Reduce pull_interval (try 1-1.5s)
+   - Increase peer_limit so nodes know more neighbors
+
+Q: Convergence much slower in hybrid?
+A: This is expected (pull-based repair adds latency). If too slow:
+   - Reduce pull_interval
+   - Increase fanout in hybrid mode
+
+Q: Many GOSSIP_DUP in push mode?
+A: Normal behavior when fanout is high. Hybrid mode helps reduce this.
+
+Q: IWANT never sent despite IHAVE received?
+A: Likely the node already has all announced messages. This is correct behavior.
+
+Q: Node crashes?
+A: Check OS file descriptor limit: `ulimit -n`
+   May need to increase for large N experiments.
+
+
+RUNNING EXPERIMENTS
+-------------------
+
+Standard run (all N, all modes, 5 seeds):
+    python3 run_simulation.py
+    
+This will:
+- Test N ∈ {10, 20, 50}
+- Test modes ∈ {"push", "hybrid"}
+- Run 5 random seeds per configuration
+- Total: 3 × 2 × 5 = 30 experiments
+- Time: ~5-15 minutes
+- Output: logs/ directory with subdirs N{N}_seed{SEED}_mode{MODE}
+
+Then analyze:
+    python3 analyze.py
+    
+This will:
+- Parse all log files
+- Compute convergence_time and message_overhead
+- Save to results_phase4.json
+- Print summary table
+
+Then compare:
+    python3 compare_modes.py
+    
+This will:
+- Load results_phase4.json
+- Generate comparison_report.txt
+- Show Push vs Hybrid metrics
+- Create plots (if matplotlib available)
+
+
+MODIFYING EXPERIMENTS
+---------------------
+
+Edit constants in run_simulation.py:
+
+Ns = [10, 20, 50]        # Network sizes to test
+SEEDS = [0, 1, 2, 3, 4]  # Random seeds
+MODES = ["push", "hybrid"]  # Modes to test
+
+FANOUT = 3               # Forwarding factor
+TTL = 8                  # Initial TTL for messages
+PEER_LIMIT = 20          # Max peers per node
+PING_INTERVAL = 2        # Seconds between PINGs
+PEER_TIMEOUT = 6         # Seconds before peer is dead
+
+PULL_INTERVAL = 2        # IHAVE announcement interval (hybrid)
+IHAVE_MAX_IDS = 32       # Max IDs per IHAVE/IWANT message
+
+CONVERGENCE_WINDOW = 12  # Seconds to collect logs after injection
+STAGGER_DELAY = 0.25     # Delay between starting successive nodes
+
+
+KEY METRICS EXPLAINED
+---------------------
+
+Convergence Time (ms):
+  Time from GOSSIP_ORIGIN until 95% of N nodes have GOSSIP_RECV
+  Measures: "How fast does the message reach most nodes?"
+  
+  Expectation:
+  - Shorter is better
+  - Push is typically faster (direct forwarding)
+  - Hybrid may be slightly slower (pull-based repair adds latency)
+
+Message Overhead (count):
+  Total number of log lines in overhead tags during [t0, convergence_time]
+  Each message sent/received/forwarded counts as 1
+  
+  Expectation:
+  - Lower is better (fewer messages = less bandwidth)
+  - Push: many GOSSIP_FWD (redundant when nodes already have message)
+  - Hybrid: fewer GOSSIP_FWD but more IHAVE/IWANT control messages
+  - Net effect: Hybrid typically lower overall overhead
+
+
+FILES OVERVIEW
+--------------
+
+node.py (681 lines):
+  Main gossip node implementation
+  • UDPProtocol: handles UDP communication
+  • GossipNode: core node logic with both push and hybrid modes
+  
+  Key methods:
+  - handle_datagram: dispatches incoming messages
+  - _handle_gossip: processes and forwards gossip
+  - _handle_ihave: responds to IHAVE announcements (hybrid)
+  - _handle_iwant: sends requested messages (hybrid)
+  - _forward_gossip: propagates message to peers
+  - ping_loop: periodic heartbeat task
+  - hybrid_pull_loop: periodic IHAVE announcement task (hybrid)
+
+run_simulation.py (~230 lines):
+  Orchestrates experiments
+  • start_node: launches subprocess for a node
+  • run_experiment: manages one (N, seed, mode) test
+  • main: coordinates all experiments
+  
+  Produces: logs/N{N}_seed{seed}_mode{MODE}/node_*.txt
+
+analyze.py (~300 lines):
+  Analyzes experimental results
+  • analyze_experiment: parses logs for one experiment
+  • aggregate: computes mean/std across seeds
+  • print_table: displays Push vs Hybrid comparison
+  
+  Produces: results_phase4.json and prints summary
+
+compare_modes.py (~350 lines):
+  Detailed comparison analysis
+  • extract_metrics_by_n_mode: organizes metrics
+  • compute_differences: calculates Push vs Hybrid deltas
+  • generate_report: creates detailed analysis
+  • try_plot_comparison: creates matplotlib plots (optional)
+  
+  Produces: comparison_report.txt and comparison_metrics.json
+
+test_phase4.py (~250 lines):
+  Quick verification test
+  • Tests both modes with N=3 for rapid feedback
+  • Useful for checking if implementation works
+  
+  Run: python3 test_phase4.py
+
+
+ADVANCED: PARAMETER TUNING
+--------------------------
+
+For your specific use case, consider:
+
+1. Network Density:
+   If nodes are geographically distributed (high latency):
+   • Increase pull_interval (fewer announcements)
+   • Increase fanout (more direct forwarding)
+   • Reduce TTL (avoid long propagation chains)
+
+2. Bandwidth Constraints:
+   If bandwidth is limited:
+   • Reduce fanout and ihave_max_ids
+   • Increase pull_interval
+   • Hybrid mode becomes more valuable
+
+3. Latency Sensitivity:
+   If low latency is critical:
+   • Increase fanout (more direct paths)
+   • Reduce pull_interval (faster repairs)
+   • Consider push-only mode
+
+4. Scale:
+   For very large networks (N > 500):
+   • Reduce fanout to O(log N)
+   • Increase pull_interval
+   • Use IWANT more selectively
+
+
+REFERENCE OUTPUT
+----------------
+
+Phase 4 Quick Test succeeded with:
+  ✓ PUSH mode:   1 origin, 2 receives, 3 forwards
+  ✓ HYBRID mode: 1 origin, 2 receives, 3 IHAVE_SENT, 6 IHAVE_RECV
+
+Full experiment produces results_phase4.json with per-N metrics:
+  {
+    "N=10 mode=push": {
+      "convergence_ms": {"mean": 2.5, "std": 0.8},
+      "overhead": {"mean": 35.2, "std": 2.1},
+      ...
+    },
+    "N=10 mode=hybrid": {
+      "convergence_ms": {"mean": 2.6, "std": 0.9},
+      "overhead": {"mean": 30.1, "std": 1.9},
+      ...
+    },
+    ...
+  }
+
+Comparison report shows:
+  • Hybrid overhead reduction at each N
+  • Convergence time trade-off analysis
+  • Scalability metrics
+  • Recommendations for your network scenario
+
+
+Next Steps
+----------
+
+1. Run quick test: python3 test_phase4.py
+2. Run full experiments: python3 run_simulation.py
+3. Analyze results: python3 analyze.py
+4. Review report: cat comparison_report.txt
+5. Tune parameters based on your findings
+6. Consider implementation in production systems
+
+For questions or issues, check the logs in test_logs/ or logs/ directories
+and review the structured log output for specific message flow.
